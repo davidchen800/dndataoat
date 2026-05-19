@@ -292,12 +292,21 @@
     width: 200px;
     height: 200px;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
   }
 
   #ico-canvas {
     width: 200px;
     height: 200px;
     display: block;
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 2.5rem 1.25rem 4rem; }
+    p, .checklist li { font-size: 16px; }
+    h1 { font-size: 38px; }
+    .card p { font-size: 15px; }
   }
 
   /* Dark reveal circle */
@@ -751,10 +760,24 @@ const ctx = canvas.getContext('2d');
 
 let stars = [];
 
+let starsLastW = 0;
+let starsResizeTimer = null;
+
 function resize() {
-  canvas.width = window.innerWidth;
-  canvas.height = document.body.scrollHeight;
-  buildStars();
+  const W = window.innerWidth;
+  const H = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+  canvas.width = W;
+  canvas.height = H;
+  // Only rebuild stars if width changed (ignore URL bar height changes on mobile)
+  if (W !== starsLastW) {
+    starsLastW = W;
+    buildStars();
+  }
+}
+
+function resizeDebounced() {
+  clearTimeout(starsResizeTimer);
+  starsResizeTimer = setTimeout(resize, 150);
 }
 
 function buildStars() {
@@ -809,10 +832,10 @@ function draw(t) {
 }
 
 // Rebuild when page height changes (e.g. fonts load)
-const ro = new ResizeObserver(resize);
+const ro = new ResizeObserver(resizeDebounced);
 ro.observe(document.body);
 
-window.addEventListener('resize', resize);
+window.addEventListener('resize', resizeDebounced);
 resize();
 requestAnimationFrame(draw);
 </script>
