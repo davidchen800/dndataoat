@@ -1,845 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0c0c18">
-<meta property="og:title" content="A Tail as Old as Time — Campaign Invite">
-<meta property="og:description" content="A D&D campaign set in the Kingdom of Cauda. It has magic, fantasy races, sea monsters, and choices that don't have clean answers.">
-<meta property="og:image" content="https://davidchen800.github.io/dndataoat/preview.png">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<title>A Tail as Old as Time — Player Intro</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Tail as Old as Time — Party Codex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg:        #0c0c18;
-    --bg-card:   #11111f;
-    --border:    rgba(180, 155, 90, 0.18);
-    --border-md: rgba(180, 155, 90, 0.32);
-    --gold:      #c4a54d;
-    --gold-dim:  #7a6530;
-    --moon:      #c8d4e8;
-    --moon-dim:  #7a8ba6;
-    --text:      #c0b8a8;
-    --text-dim:  #6a6258;
-    --ruby:      #9a2828;
-  }
-
-  html, body {
-    background: #0c0c18 !important;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    line-height: 1.8;
-    position: relative;
-  }
-
-  /* star canvas — fixed behind everything */
-  #stars {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  /* subtle noise grain */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .wrap {
-    position: relative;
-    z-index: 1;
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 4rem 2rem 6rem;
-  }
-
-  /* ── HEADER ── */
-  .header {
-    text-align: center;
-    padding-bottom: 3rem;
-    margin-bottom: 3rem;
-  }
-
-  .header-rule {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0 0 3rem;
-    opacity: 0;
-    transition: opacity 1s ease;
-  }
-  .header-rule.shown { opacity: 1; }
-
-  .eyebrow {
-    font-family: 'Jost', sans-serif;
-    font-weight: 400;
-    font-size: 10px;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--gold-dim);
-    margin-bottom: 1.4rem;
-  }
-
-  h1 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 300;
-    font-size: clamp(36px, 6vw, 54px);
-    line-height: 1.1;
-    color: var(--moon);
-    letter-spacing: 0.01em;
-  }
-
-  h1 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .subtitle {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: 15px;
-    color: var(--moon-dim);
-    margin-top: 0.75rem;
-    letter-spacing: 0.04em;
-  }
-
-  /* ── SECTIONS ── */
-  .section {
-    margin-bottom: 3rem;
-  }
-
-  h2 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 500;
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  p {
-    font-size: 15px;
-    color: var(--text);
-    margin-bottom: 1.1rem;
-    line-height: 1.85;
-  }
-
-  p:last-child { margin-bottom: 0; }
-
-  /* ── OPENING EXCERPT ── */
-  .excerpt {
-    background: var(--bg-card);
-    border: 1px solid var(--border-md);
-    border-left: 3px solid var(--gold-dim);
-    padding: 1.75rem 2rem;
-    margin: 2.5rem 0;
-    position: relative;
-  }
-
-  .excerpt p {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: 17px;
-    line-height: 1.9;
-    color: var(--moon);
-    font-weight: 300;
-  }
-
-  /* ── WHISPER ── */
-  .whisper {
-    text-align: center;
-    padding: 2rem 1rem;
-    margin: 2.5rem 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .whisper-text {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: 22px;
-    color: var(--moon);
-    letter-spacing: 0.02em;
-    line-height: 1.4;
-  }
-
-  /* ── INFO CARDS ── */
-  .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 1rem;
-  }
-
-  .card-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 500;
-    font-size: 16px;
-    color: var(--gold);
-    margin-bottom: 0.6rem;
-    letter-spacing: 0.03em;
-  }
-
-  .card p {
-    font-size: 14px;
-    line-height: 1.75;
-    color: var(--text);
-    margin-bottom: 0.5rem;
-  }
-
-  .card p:last-child { margin-bottom: 0; }
-
-  /* ── CHECKLIST ── */
-  .checklist {
-    list-style: none;
-    margin-top: 0.5rem;
-  }
-
-  .checklist li {
-    font-size: 14px;
-    color: var(--text);
-    padding: 0.55rem 0;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    gap: 0.75rem;
-    line-height: 1.6;
-  }
-
-  .checklist li:last-child { border-bottom: none; }
-
-  .checklist li::before {
-    content: '–';
-    color: var(--gold-dim);
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
-  /* ── SIGN-OFF ── */
-  .signoff {
-    margin-top: 3.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-    text-align: center;
-  }
-
-  .signoff p {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 14px;
-    color: var(--text-dim);
-  }
-
-  .primata-row {
-    display: flex;
-    justify-content: center;
-    gap: 1.25rem;
-    margin-top: 1.5rem;
-    opacity: 0.7;
-  }
-
-  .signoff .mark {
-    display: block;
-    width: 1px;
-    height: 40px;
-    background: var(--border-md);
-    margin: 1.5rem auto 0;
-  }
-
-  /* ── SPLASH ── */
-  #splash {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: #ffffff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    transition: opacity 0.8s ease;
-  }
-  #splash.hidden { opacity: 0; pointer-events: none; }
-
-  #splash-hint {
-    font-family: 'Jost', sans-serif;
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: #aaa;
-  }
-
-  #ico-wrap {
-    position: relative;
-    width: 200px;
-    height: 200px;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    outline: none;
-  }
-
-  #ico-canvas {
-    width: 200px;
-    height: 200px;
-    display: block;
-  }
-
-  @media (max-width: 600px) {
-    .wrap { padding: 2.5rem 1rem 4rem; max-width: 100%; }
-    p, .checklist li { font-size: 16px; }
-    h1 { font-size: 38px; }
-    .card p { font-size: 15px; }
-  }
-
-  /* Dark reveal circle */
-  #reveal {
-    position: fixed;
-    inset: 0;
-    z-index: 99;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  /* Letter content hidden until reveal */
-  #letter { opacity: 0; }
-  #letter.visible { opacity: 1; }
-
-  /* Header fade items start invisible, rest of letter appears with letter */
-  .fade-item { opacity: 0; transform: translateY(6px); transition: opacity 0.8s ease, transform 0.8s ease; }
-  .fade-item.shown { opacity: 1; transform: translateY(0); }
-
-  strong { color: var(--moon); font-weight: 500; }
-  em { color: var(--moon-dim); }
-
-  a { color: var(--gold); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+:root{--bg:#0b0c16;--card:#11131f;--ink:#e7dfcc;--dim:#9a937f;--gold:#c4a54d;--gold2:#e6cf8f;--moon:#c8d4e8;--ichor:#9fe4ff;--line:rgba(196,165,77,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:'Crimson Pro',Georgia,serif;color:var(--ink);background:radial-gradient(1200px 600px at 50% -10%,#1b2040 0%,transparent 60%),var(--bg);min-height:100vh;font-size:18px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+header{text-align:center;padding:2.6rem 1rem 1.2rem}
+h1{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.08em;font-size:clamp(1.6rem,4.5vw,2.6rem);color:var(--gold2)}
+.sub{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--dim);font-size:1.15rem;margin-top:.3rem}
+nav.tabs{display:flex;justify-content:center;gap:.4rem;margin:1.2rem 0 .4rem;flex-wrap:wrap}
+nav.tabs button,.chip{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.08em;background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+nav.tabs button.on{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+main{max-width:1240px;margin:0 auto;padding:0 1rem 4rem}
+.bar{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:1rem 0 1.4rem}
+.chip{font-size:.78rem;padding:.35rem .8rem}
+.chip.on{color:var(--ink);border-color:var(--c,var(--gold));box-shadow:inset 0 0 0 1px var(--c,var(--gold));background:rgba(255,255,255,.04)}
+.chip .dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--c);margin-right:.45em;vertical-align:.05em}
+label.tog{font-size:.95rem;color:var(--dim);margin-left:.6rem;cursor:pointer}
+select{font-family:'Crimson Pro';font-size:.95rem;background:#151829;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.25rem .4rem}
+.group-h{font-family:'Cinzel',serif;color:var(--gold2);letter-spacing:.08em;font-size:1.05rem;margin:1.8rem 0 .8rem;border-bottom:1px solid var(--line);padding-bottom:.35rem;display:flex;justify-content:space-between;align-items:baseline}
+.group-h small{font-family:'Cormorant Garamond';font-style:italic;color:var(--dim);letter-spacing:0;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem}
+/* the card — same frame as the printed item cards */
+.card{position:relative;background:var(--card);border:2px solid #b99a4f;border-radius:16px;padding:10px;box-shadow:0 8px 28px rgba(0,0,0,.45);cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card::before{content:"";position:absolute;inset:5px;border:1px solid rgba(185,154,79,.5);border-radius:12px;pointer-events:none}
+.card .art{aspect-ratio:1/1;border-radius:9px;overflow:hidden;border:1px solid rgba(185,154,79,.45);background:#0d0f19}
+.card .art img{width:100%;height:100%;object-fit:cover;display:block}
+.card .body{padding:.75rem .55rem .45rem}
+.card h3{font-family:'Cinzel',serif;font-weight:700;font-size:1.12rem;line-height:1.2;color:var(--gold2);font-variant:small-caps}
+.card .meta{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;margin-top:.15rem}
+.card .type{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--dim);font-size:1rem}
+.card .who{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.14em;color:var(--c);white-space:nowrap}
+.card .badge{position:absolute;top:18px;right:18px;font-family:'Cinzel';font-size:.65rem;letter-spacing:.12em;background:rgba(11,12,22,.85);border:1px solid var(--line);color:var(--moon);border-radius:999px;padding:.2rem .6rem}
+.card.faded .art img{filter:grayscale(.6) brightness(.75)}
+.card .teaser{font-size:.95rem;color:#cfc7b3;margin-top:.45rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,6,12,.82);display:none;align-items:flex-start;justify-content:center;padding:4vh 1rem;overflow:auto;z-index:10}
+.modal.open{display:flex}
+.big{max-width:540px;width:100%;cursor:default}
+.big .body{padding:1rem .9rem .8rem}
+.big h3{font-size:1.7rem}
+.big .props{border-top:1px solid var(--line);margin-top:.7rem;padding-top:.7rem}
+.big .props p{margin:.45rem 0;font-size:1.05rem}
+.big .props b{color:var(--gold2);font-weight:600}
+.big .props p.stat{border-left:2px solid var(--gold);padding-left:.7rem;font-size:.98rem;color:#e6dcc0}
+.big .flavor{font-style:italic;color:var(--gold2);opacity:.85;margin-top:.9rem;font-size:1.05rem}
+.big .unk{color:var(--dim);font-style:italic}
+.big .src{font-family:'Cinzel';font-size:.7rem;letter-spacing:.12em;color:var(--dim);margin-top:.9rem}
+.x{position:fixed;top:14px;right:18px;font:2rem/1 'Cinzel';color:var(--ink);background:none;border:0;cursor:pointer}
+/* sessions */
+.sess{border:1px solid var(--line);border-radius:14px;background:rgba(17,19,31,.75);padding:1.2rem 1.3rem;margin:0 0 1.2rem}
+.sess h2{font-family:'Cinzel',serif;color:var(--gold2);font-size:1.3rem;letter-spacing:.05em}
+.sess h2 span{color:var(--dim);font-size:.85rem;letter-spacing:.14em;margin-right:.6rem}
+.sess .lede{font-family:'Cormorant Garamond';font-style:italic;font-size:1.15rem;color:var(--dim);margin:.2rem 0 .8rem}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:1.4rem}
+.cols h4{font-family:'Cinzel';font-size:.8rem;letter-spacing:.16em;color:var(--gold);margin-bottom:.35rem}
+.cols ul{padding-left:1.1rem}.cols li{margin:.3rem 0}
+.rev li::marker{content:"✦  ";color:var(--ichor)}
+.loot{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.mini{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem .2rem .2rem;cursor:pointer;font-size:.92rem}
+.mini img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+footer{text-align:center;color:var(--dim);font-size:.9rem;padding:2rem 1rem}
+footer a{color:var(--gold)}
+@media (max-width:720px){.cols{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.7rem}.card h3{font-size:.95rem}.card .teaser{display:none}.card .who{display:none}body{font-size:17px}}
 </style>
 </head>
 <body>
-
-<!-- SPLASH SCREEN -->
-<div id="splash">
-  <div id="ico-wrap">
-    <canvas id="ico-canvas" width="200" height="200"></canvas>
-  </div>
-</div>
-
-<!-- DARK REVEAL CANVAS -->
-<canvas id="reveal"></canvas>
-
-<div id="letter">
-<div class="wrap">
-
-  <div class="header">
-    <div class="eyebrow fade-item" data-delay="400">Dungeons &amp; Dragons · Campaign Invite</div>
-    <h1 class="fade-item" data-delay="1800"><em>A Tail</em> as Old as Time</h1>
-    <p class="subtitle fade-item" data-delay="3400">The Kingdom of Cauda · One Hundred Years After the Sundering</p>
-  </div>
-
-  <!-- OPENING -->
-  <div id="letter-body" style="opacity:0;transition:opacity 1s ease;">
-  <hr class="header-rule" id="header-rule">
-  <div class="section">
-    <div class="excerpt">
-      <p>A century ago, the Sundering destroyed the world. Only the Kingdom of Cauda survived, saved — according to its immortal Princess — by her hand alone. Now a memory-stealing plague called the Hollowing spreads across the kingdom, and the only known cure is Ichor, the blood of leviathan-sized sea monsters. The Princess promises salvation so long as the Ichor keeps flowing.</p>
-      <p style="margin-top: 1rem;">Not everyone believes her.</p>
+<header>
+  <h1>A Tail as Old as Time</h1>
+  <div class="sub">The Party Codex · <span id="upd"></span></div>
+  <nav class="tabs"><button data-tab="items" class="on">Items</button><button data-tab="sessions">Sessions</button></nav>
+</header>
+<main>
+  <section id="items">
+    <div class="bar" id="pcbar"></div>
+    <div class="bar">
+      <select id="sort"><option value="owner">Group by character</option><option value="session">Group by session</option></select>
+      <label class="tog"><input type="checkbox" id="showgone" checked> show items given away or used up</label>
     </div>
-
-    <div class="whisper">
-      <div class="whisper-text">"Slay the Princess. Save the Dragon."</div>
-    </div>
-
-    <p><strong>A Tail as Old as Time</strong> is a D&amp;D campaign set in Cauda — a peninsula ruled by a princess who has been in power for a hundred years. It has magic, fantasy races, sea monsters, and choices that don't have clean answers.</p>
-  </div>
-
-  <!-- WHAT IS DND -->
-  <div class="section">
-    <h2>What Is D&D</h2>
-
-    <p>If you've never played before: Dungeons & Dragons is a collaborative storytelling game. One person runs the world (the Dungeon Master). Everyone else plays a character living inside it. There are no winners or losers. The goal is to make choices, see what happens, and find out who your character is when things get hard.</p>
-
-    <p>Mechanically, you roll dice to determine outcomes — a fight, a bluff, a leap across a gap. Your character has stats that make some things easier and others harder. But the most important thing is never the numbers. It's the decision behind the roll.</p>
-
-    <p>We're playing Dungeons &amp; Dragons 5th Edition. You don't need to know the rules beforehand — that's what the first half of the session is for.</p>
-  </div>
-
-  <!-- THE WORLD -->
-  <div class="section">
-    <h2>The World</h2>
-
-    <p>Cauda is a kingdom built on a spiraling coastal peninsula, and it sits under a remarkable sky. The stars here are impossibly bright, so dense and close they shine even in the daytime. Nobody questions it. It's just how the sky looks in Cauda.</p>
-
-    <p>The kingdom is beautiful, and it is quietly unwell. A memory-eating plague called the Hollowing has been working its way through the population for a century, and the only cure is Ichor, the thick black blood of the leviathans that haunt the coastal waters. The Princess controls the supply. She has kept power for a hundred years.</p>
-
-    <p>There are factions with stakes in how this ends. To the north, a republic of kobolds — a communal people with a long memory and a reverence for dragons — controls the only land route between the two halves of Cauda. On the water, the Whalers hunt leviathans for their Ichor — dangerous, ambitious, and interested in very little beyond the next score. There are things living in the sea that are older than the kingdom, and secrets older than the Princess herself.</p>
-
-    <p>Most of this, you'll discover as you play. The world is bigger than this letter.</p>
-  </div>
-
-  <!-- SESSION ONE -->
-  <div class="section">
-    <h2>Session One</h2>
-
-    <div class="card">
-      <div class="card-title">First Half — Character Creation</div>
-      <p>We'll spend the first half of the session building your characters together, walking through your options step by step. You don't need to read anything beforehand — though if you want a head start, there's a bit at the bottom of this letter to get you thinking.</p>
-      <p>This is also when we'll talk about your character's place in Cauda — where they come from, who they are in this world, and what they care about.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Second Half — The Opening Act</div>
-      <p>We'll play the opening scene of the campaign. It's a day of festival in Twilight Town, a port city on Cauda's coast — a public celebration, a crowd, a moment of genuine joy. Your characters are there.</p>
-      <p>Come ready for anything.</p>
-      <p>We'll end the session by wrapping up the first arc of the campaign, with plenty of follow-up threads for those interested in continuing.</p>
-    </div>
-  </div>
-
-  <!-- THINGS TO THINK ABOUT -->
-  <div class="section">
-    <h2>Before You Arrive</h2>
-
-    <p>You don't need to prepare anything. But if you want something to chew on beforehand, here's what's worth thinking about.</p>
-
-    <p><strong>What kind of character do you want to play?</strong> Not mechanics — just a feeling. Some questions to consider:</p>
-
-    <ul class="checklist">
-      <li>Are you someone who fights their way through problems, talks their way through them, or finds a third option?</li>
-      <li>Do you want to play someone who's deeply embedded in Cauda's world — a soldier, a merchant, a sailor — or someone living on its margins?</li>
-      <li>What does your character want? Not what the campaign wants from them. What do they want, before the world starts pulling them in directions?</li>
-      <li>What do they struggle with? What do they avoid, fear, or get wrong? The most interesting characters have real weaknesses, not just strengths.</li>
-    </ul>
-
-    <p style="margin-top: 1.25rem;"><strong>On classes:</strong> Your class is the biggest mechanical decision you make before the campaign. Some classes are built to take hits and deal damage up close. Some channel powerful magic through intelligence, wisdom, or force of personality. Others work best from the shadows — unseen, unheard — or can do things as unusual as shapeshifting into animals. There's no wrong answer; the campaign has room for all of it. If you want to browse before we meet, the <a href="https://5e.tools/classes.html" target="_blank">5e.tools classes page</a> is a good place to start.</p>
-
-    <p style="margin-top: 1.25rem;"><strong>On races:</strong> Most of the standard D&D races exist in Cauda. Here are a few that fit the setting well — though this isn't a complete list, and we can work with whatever draws you:</p>
-
-    <ul class="checklist">
-      <li><strong>Human</strong> — no single defining look or build. The kingdom's majority, adaptable and politically embedded.</li>
-      <li><strong>Half-Elf</strong> — human features softened by pointed ears and a slightly otherworldly quality. Good talkers and survivors, often found on the margins of Caudan society.</li>
-      <li><strong>Tiefling</strong> — humanoid with horns, a tail, and skin ranging from deep red to near-black. Marked by a heritage that invites assumptions in Cauda.</li>
-      <li><strong>Kobold</strong> — small reptilian creatures, about 3 feet tall, with scales and eyes built for the dark. An unusual choice that comes with its own relationship to the campaign's politics.</li>
-      <li><strong>Dwarf</strong> — stocky and broad, built to outlast nearly anything. Stubborn and long-memoried in a world where memory is the most precious thing there is.</li>
-      <li><strong>Triton</strong> — humanoid with lightly scaled blue-silver skin and webbed hands, from the deep coastal waters. At home in a world where the sea is both lifeline and threat.</li>
-    </ul>
-
-    <p style="margin-top: 1.25rem;">If something else calls to you, bring it and we'll make it work. Here's the <a href="https://5e.tools/races.html" target="_blank">full list</a> for reference.
-  </div>
-
-  <!-- TONE NOTE -->
-  <div class="section">
-    <h2>A Note on Tone</h2>
-    <p>This is a fantasy campaign, but its world is built to feel real. The magic has rules, the people have motives, and the choices you make have weight.</p>
-    <p>The goal is to tell a story that takes you seriously as a player — one where your choices matter and the consequences are real.</p>
-    <p>Come ready to play, not to win.</p>
-  </div>
-
-  <div class="signoff">
-    <p>See you at the festival.</p>
-    <div class="primata-row">
-      <!-- Wood -->
-      <svg viewBox="0 0 110 110" fill="none" width="32" height="32">
-        <circle cx="55" cy="55" r="46" stroke="#6a6258" stroke-width="2.2" fill="none"/>
-        <polygon points="55,9 98.749,40.785 82.038,92.215 27.962,92.215 11.251,40.785" stroke="#6a6258" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-        <polygon points="67.167,38.253 74.687,61.397 55,75.7 35.313,61.397 42.833,38.253" stroke="#6a6258" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-        <line x1="67.167" y1="38.253" x2="76.874" y2="24.893" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="74.687" y1="61.397" x2="90.393" y2="66.5" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="55" y1="75.7" x2="55" y2="92.215" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="35.313" y1="61.397" x2="19.607" y2="66.5" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="42.833" y1="38.253" x2="33.126" y2="24.893" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-      <!-- Fire -->
-      <svg viewBox="0 0 110 110" fill="none" width="32" height="32">
-        <circle cx="55" cy="55" r="46" stroke="#6a6258" stroke-width="2.2" fill="none"/>
-        <polygon points="55,9 94.837,78 15.163,78" stroke="#6a6258" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-        <line x1="55" y1="9" x2="55" y2="55" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="94.837" y1="78" x2="55" y2="55" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="15.163" y1="78" x2="55" y2="55" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-      <!-- Earth -->
-      <svg viewBox="0 0 110 110" fill="none" width="32" height="32">
-        <circle cx="55" cy="55" r="46" stroke="#6a6258" stroke-width="2.2" fill="none"/>
-        <polygon points="87.527,22.473 87.527,87.527 22.473,87.527 22.473,22.473" stroke="#6a6258" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-        <polygon points="71.263,38.737 71.263,71.263 38.737,71.263 38.737,38.737" stroke="#6a6258" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-        <line x1="87.527" y1="22.473" x2="71.263" y2="38.737" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="87.527" y1="87.527" x2="71.263" y2="71.263" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="22.473" y1="87.527" x2="38.737" y2="71.263" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="22.473" y1="22.473" x2="38.737" y2="38.737" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-      <!-- Metal -->
-      <svg viewBox="0 0 110 110" fill="none" width="32" height="32">
-        <circle cx="55" cy="55" r="46" stroke="#6a6258" stroke-width="2.2" fill="none"/>
-        <polygon points="55,9 101,55 55,101 9,55" stroke="#6a6258" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-        <line x1="55" y1="9"   x2="55" y2="71.1"  stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="55" y1="9"   x2="55" y2="38.9"  stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="101" y1="55" x2="55" y2="71.1"  stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="101" y1="55" x2="55" y2="38.9"  stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="55" y1="101" x2="55" y2="71.1"  stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="55" y1="101" x2="55" y2="38.9"  stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="9" y1="55"  x2="55" y2="71.1"  stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="9" y1="55"  x2="55" y2="38.9"  stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-      <!-- Water -->
-      <svg viewBox="0 0 110 110" fill="none" width="32" height="32">
-        <circle cx="55" cy="55" r="46" stroke="#6a6258" stroke-width="2.2" fill="none"/>
-        <polygon points="55,9 94.837,32 94.837,78 55,101 15.163,78 15.163,32" stroke="#6a6258" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-        <polygon points="94.837,32 55,101 15.163,32" stroke="#6a6258" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-        <polygon points="74.919,66.5 35.081,66.5 55,32" stroke="#6a6258" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-        <line x1="74.919" y1="66.5" x2="94.837" y2="78" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="35.081" y1="66.5" x2="15.163" y2="78" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="55" y1="32" x2="55" y2="9" stroke="#6a6258" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <span class="mark"></span>
-  </div>
-
-  </div><!-- /#letter-body -->
-
-</div><!-- /.wrap -->
-</div><!-- /#letter -->
-<canvas id="stars"></canvas>
-
+    <div id="itemlist"></div>
+  </section>
+  <section id="sessions" hidden></section>
+</main>
+<div class="modal" id="modal"><button class="x" aria-label="Close">×</button><div id="modalcard"></div></div>
+<footer>For the players of <em>A Tail as Old as Time</em>. Nothing here is a spoiler — only what the party has seen. · <a href="intro.html">Player intro</a></footer>
+<script src="data.js"></script>
 <script>
-// ── ICOSAHEDRON SPLASH ──────────────────────────────────────────────────────
-const ICO_PHI = (1 + Math.sqrt(5)) / 2;
-
-// Canonical verts
-const ICO_BASE = [
-  [0,  1,  ICO_PHI], [0, -1,  ICO_PHI], [0,  1, -ICO_PHI], [0, -1, -ICO_PHI],
-  [1,  ICO_PHI, 0], [-1,  ICO_PHI, 0], [1, -ICO_PHI, 0], [-1, -ICO_PHI, 0],
-  [ICO_PHI, 0,  1], [-ICO_PHI, 0,  1], [ICO_PHI, 0, -1], [-ICO_PHI, 0, -1]
-];
-
-// Edges by minimum edge length
-const ICO_EDGES = (() => {
-  let minD = Infinity;
-  for (let i = 0; i < ICO_BASE.length; i++)
-    for (let j = i+1; j < ICO_BASE.length; j++) {
-      const d = Math.hypot(...ICO_BASE[i].map((v,k) => v - ICO_BASE[j][k]));
-      if (d > 0.001) minD = Math.min(minD, d);
-    }
-  const e = [];
-  for (let i = 0; i < ICO_BASE.length; i++)
-    for (let j = i+1; j < ICO_BASE.length; j++) {
-      const d = Math.hypot(...ICO_BASE[i].map((v,k) => v - ICO_BASE[j][k]));
-      if (Math.abs(d - minD) < 0.01) e.push([i, j]);
-    }
-  return e;
-})();
-
-// Build face-forward orientation exactly as cauldron does —
-// rotate face [0,1,8]'s centroid to +Z, then roll so vertex 0 is in +Y half-plane
-function rotateAxis(v, axis, angle) {
-  const c = Math.cos(angle), s = Math.sin(angle);
-  const [ux, uy, uz] = axis, [vx, vy, vz] = v;
-  const dot = ux*vx + uy*vy + uz*vz;
-  return [
-    vx*c + (uy*vz - uz*vy)*s + ux*dot*(1-c),
-    vy*c + (uz*vx - ux*vz)*s + uy*dot*(1-c),
-    vz*c + (ux*vy - uy*vx)*s + uz*dot*(1-c)
-  ];
-}
-
-const FACE_FWD_VERTS = (() => {
-  const f0 = [0, 1, 8];
-  const centroid = f0.reduce((a, i) => a.map((v, k) => v + ICO_BASE[i][k]), [0,0,0]).map(v => v/3);
-  const cLen = Math.hypot(...centroid);
-  const cDir = centroid.map(v => v / cLen);
-  const cross = [cDir[1], -cDir[0], 0];
-  const cLen2 = Math.hypot(...cross);
-  const axisA = cLen2 > 1e-6 ? cross.map(v => v / cLen2) : [1, 0, 0];
-  const angleA = Math.acos(Math.max(-1, Math.min(1, cDir[2])));
-  let step1 = ICO_BASE.map(v => rotateAxis(v, axisA, angleA));
-  const v0 = step1[0];
-  const rollAngle = Math.atan2(v0[0], v0[1]);
-  return step1.map(v => rotateAxis(v, [0, 0, 1], rollAngle));
-})();
-
-const ICO_DPR = window.devicePixelRatio || 1;
-const ICO_CSS_SIZE = 200;
-const icoCanvas = document.getElementById('ico-canvas');
-const icoCtx = icoCanvas.getContext('2d');
-const icoWrap = document.getElementById('ico-wrap');
-icoCanvas.width  = ICO_CSS_SIZE * ICO_DPR;
-icoCanvas.height = ICO_CSS_SIZE * ICO_DPR;
-icoCanvas.style.width  = ICO_CSS_SIZE + 'px';
-icoCanvas.style.height = ICO_CSS_SIZE + 'px';
-icoCtx.scale(ICO_DPR, ICO_DPR);
-
-// Rotation state — accumulated angles
-let icoAY = 0;
-let icoAX = 0;
-let icoHovered = false;
-let icoLastTime = null;
-let icoRAF = null;
-
-function getIcoScale() {
-  return ICO_CSS_SIZE * 0.22;
-}
-
-function projectFaceFwd(ay, ax) {
-  const W = ICO_CSS_SIZE, H = ICO_CSS_SIZE;
-  const cx = W / 2, cy = H / 2;
-  const scale = getIcoScale();
-  return FACE_FWD_VERTS.map(([px, py, pz]) => {
-    // rotate Y
-    const cy2 = Math.cos(ay), sy2 = Math.sin(ay);
-    [px, pz] = [px*cy2 + pz*sy2, -px*sy2 + pz*cy2];
-    // rotate X
-    const cxr = Math.cos(ax), sxr = Math.sin(ax);
-    [py, pz] = [py*cxr - pz*sxr, py*sxr + pz*cxr];
-    const p = 1 / (1 - pz * 0.10);
-    return { x: cx + px * scale * p, y: cy - py * scale * p, z: pz };
-  });
-}
-
-function drawIco() {
-  const W = ICO_CSS_SIZE, H = ICO_CSS_SIZE;
-  icoCtx.clearRect(0, 0, W, H);
-
-  const projected = projectFaceFwd(icoAY, icoAX);
-
-  // Edges back-to-front, depth-faded, no dots
-  const sorted = ICO_EDGES
-    .map(([a,b]) => ({ a, b, mz: (projected[a].z + projected[b].z) / 2 }))
-    .sort((p, q) => p.mz - q.mz);
-
-  icoCtx.lineCap = 'round';
-  sorted.forEach(({ a, b, mz }) => {
-    const pa = projected[a], pb = projected[b];
-    const depth = 0.35 + 0.65 * ((mz + 2) / 4);
-    const alpha = (0.18 + depth * 0.55).toFixed(2);
-    icoCtx.strokeStyle = `rgba(0,0,0,${alpha})`;
-    icoCtx.lineWidth = 1.5;
-    icoCtx.beginPath();
-    icoCtx.moveTo(pa.x, pa.y);
-    icoCtx.lineTo(pb.x, pb.y);
-    icoCtx.stroke();
-  });
-}
-
-function tickIco(now) {
-  if (icoLastTime === null) icoLastTime = now;
-  const dt = (now - icoLastTime) / 1000;
-  icoLastTime = now;
-
-  if (icoHovered) {
-    // X-axis counter-clockwise rotation only
-    icoAX -= dt * 0.6;
-  }
-
-  drawIco();
-  icoRAF = requestAnimationFrame(tickIco);
-}
-
-icoWrap.addEventListener('mouseenter', () => { icoHovered = true; });
-icoWrap.addEventListener('mouseleave', () => { icoHovered = false; });
-
-// Start animation loop immediately
-icoRAF = requestAnimationFrame(tickIco);
-
-// ── REVEAL ON CLICK ─────────────────────────────────────────────────────────
-const splash    = document.getElementById('splash');
-const revealCv  = document.getElementById('reveal');
-const revealCtx2 = revealCv.getContext('2d');
-const letter    = document.getElementById('letter');
-
-let revealed = false;
-
-function startReveal() {
-  if (revealed) return;
-  revealed = true;
-
-  // Fast spin for 400ms before reveal
-  const spinStart = performance.now();
-  const SPIN_DURATION = 400;
-
-  function spinThenReveal(now) {
-    const t = Math.min(1, (now - spinStart) / SPIN_DURATION);
-    // Accelerate then ease out
-    const ease = t < 0.5 ? 2*t*t : -1 + (4 - 2*t)*t;
-    icoAX -= (1 - ease) * 0.25 + ease * 0.02; // fast then slows
-    drawIco();
-
-    if (t < 1) {
-      requestAnimationFrame(spinThenReveal);
-    } else {
-      doReveal();
-    }
-  }
-
-  requestAnimationFrame(spinThenReveal);
-}
-
-function doReveal() {
-  revealCv.width  = window.innerWidth;
-  revealCv.height = window.innerHeight;
-
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
-  const maxR = Math.hypot(cx, cy) * 1.08;
-  const DURATION = 1100;
-  const start = performance.now();
-
-  // Fade splash simultaneously
-  splash.style.transition = 'opacity 0.6s ease';
-  splash.style.opacity = '0';
-  setTimeout(() => { splash.style.display = 'none'; }, 700);
-
-  function expandCircle(now) {
-    const t = Math.min(1, (now - start) / DURATION);
-    const ease = 1 - Math.pow(1 - t, 3);
-    const r = ease * maxR;
-
-    revealCv.width  = window.innerWidth;
-    revealCv.height = window.innerHeight;
-
-    // Fill dark, cut out growing circle
-    revealCtx2.fillStyle = '#0c0c18';
-    revealCtx2.fillRect(0, 0, revealCv.width, revealCv.height);
-    revealCtx2.globalCompositeOperation = 'destination-out';
-    revealCtx2.beginPath();
-    revealCtx2.arc(cx, cy, r, 0, Math.PI * 2);
-    revealCtx2.fill();
-    revealCtx2.globalCompositeOperation = 'source-over';
-
-    if (t < 1) {
-      requestAnimationFrame(expandCircle);
-    } else {
-      revealCtx2.clearRect(0, 0, revealCv.width, revealCv.height);
-      showLetter();
-    }
-  }
-
-  requestAnimationFrame(expandCircle);
-}
-
-function showLetter() {
-  // Make letter container visible instantly (no fade — body handles sequencing)
-  letter.style.opacity = '1';
-
-  // 1. Eyebrow first
-  // 2. Title after 700ms
-  // 3. Subtitle after 1500ms
-  // 4. Rest of body after 2600ms
-  const items = document.querySelectorAll('.fade-item');
-  items.forEach(el => {
-    const delay = parseInt(el.dataset.delay || 0);
-    setTimeout(() => el.classList.add('shown'), delay);
-  });
-
-  const body = document.getElementById('letter-body');
-  setTimeout(() => {
-    body.style.opacity = '1';
-    document.getElementById('header-rule').classList.add('shown');
-  }, 5200);
-}
-
-icoWrap.addEventListener('click', startReveal);
+const D=window.CODEX, PC=Object.fromEntries(D.pcs.map(p=>[p.id,p]));
+const $=s=>document.querySelector(s);
+const md=t=>t.replace(/\*\*\*(.+?)\*\*\*/g,"<b><em>$1</em></b>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<em>$1</em>");
+const prop=([k,v])=>k==="@"?`<p class="stat">${md(v)}</p>`:k===""?`<p>${md(v)}</p>`:`<p><b>${k}${/[,:.]$/.test(k)?"":"."}</b> ${md(v)}</p>`;
+const sname=n=>n===0?"Before Session 1":n==null?"Undated":"Session "+n;
+const ST={given:"Given away",used:"Used up"};
+document.getElementById("upd").textContent=D.updated;
+let pick="all";
+function chip(id,label,c){const b=document.createElement("button");b.className="chip"+(pick===id?" on":"");b.style.setProperty("--c",c);b.innerHTML=(id==="all"?"":'<span class="dot"></span>')+label;b.onclick=()=>{pick=id;renderBar();renderItems()};return b}
+function renderBar(){const bar=$("#pcbar");bar.innerHTML="";bar.append(chip("all","Everyone","#c4a54d"));D.pcs.forEach(p=>bar.append(chip(p.id,p.name,p.color)))}
+function cardHTML(it,big){const p=PC[it.owner];const props=it.props.length?it.props.map(prop).join(""):'<p class="unk">Its properties are not yet known.</p>';
+ const nm=it.props.filter(([k])=>k&&k!=="@").map(([k])=>k.replace(/[,:]$/,""));const teaser=nm.length?nm.join(" · "):md(it.flavor);
+ return `<div class="card${big?" big":""}${it.status!=="held"?" faded":""}" data-id="${it.id}" style="--c:${p.color}">
+  ${it.status!=="held"?`<span class="badge">${ST[it.status]}</span>`:""}
+  <div class="art"><img loading="lazy" src="${it.art}" alt=""></div>
+  <div class="body"><h3>${it.name}</h3><div class="meta"><span class="type">${it.type}</span><span class="who">${p.name.toUpperCase()}</span></div>
+  ${big?`<div class="props">${props}</div><div class="flavor">${md(it.flavor)}</div>${it.session==null?"":`<div class="src">${sname(it.session)}</div>`}`:`<div class="teaser">${teaser}</div>`}</div></div>`}
+function renderItems(){const gone=$("#showgone").checked,by=$("#sort").value;
+ let L=D.items.filter(i=>(pick==="all"||i.owner===pick)&&(gone||i.status==="held"));
+ const groups=[];
+ if(by==="owner"){D.pcs.forEach(p=>{const g=L.filter(i=>i.owner===p.id).sort((a,b)=>(b.session??-1)-(a.session??-1));if(g.length)groups.push([p.name,p.cls,g])})}
+ else{[...new Set(L.map(i=>i.session))].sort((a,b)=>(b??-1)-(a??-1)).forEach(n=>groups.push([sname(n),"",L.filter(i=>i.session===n)]))}
+ $("#itemlist").innerHTML=groups.map(([h,s,g])=>`<div class="group-h">${h}<small>${s}</small></div><div class="grid">${g.map(i=>cardHTML(i)).join("")}</div>`).join("")||'<p style="text-align:center;color:var(--dim)">Nothing here yet.</p>';
+ document.querySelectorAll("#itemlist .card").forEach(c=>c.onclick=()=>openCard(c.dataset.id))}
+function openCard(id){const it=D.items.find(i=>i.id===id);$("#modalcard").innerHTML=cardHTML(it,true);$("#modal").classList.add("open");history.replaceState(null,"","#item-"+id)}
+function closeCard(){$("#modal").classList.remove("open");history.replaceState(null,"",location.pathname+location.search)}
+$("#modal").onclick=e=>{if(e.target.id==="modal"||e.target.classList.contains("x"))closeCard()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCard()});
+function renderSessions(){$("#sessions").innerHTML=[...D.sessions].reverse().map(s=>{const loot=D.items.filter(i=>i.session===s.n);
+ return `<article class="sess" id="session-${s.n}"><h2><span>SESSION ${s.n}</span>${s.title}</h2><div class="lede">${md(s.summary)}</div>
+ <div class="cols"><div><h4>WHAT HAPPENED</h4><ul>${s.events.map(e=>`<li>${md(e)}</li>`).join("")}</ul></div>
+ <div class="rev"><h4>WHAT WE LEARNED</h4><ul>${s.revelations.map(e=>`<li>${md(e)}</li>`).join("")}</ul></div></div>
+ ${loot.length?`<div class="loot">${loot.map(i=>`<span class="mini" data-id="${i.id}"><img src="${i.art}" alt="">${i.name}</span>`).join("")}</div>`:""}</article>`}).join("");
+ document.querySelectorAll(".mini").forEach(m=>m.onclick=()=>openCard(m.dataset.id))}
+function tab(t){document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("#items").hidden=t!=="items";$("#sessions").hidden=t!=="sessions"}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{tab(b.dataset.tab);history.replaceState(null,"","#"+b.dataset.tab)});
+$("#sort").onchange=renderItems;$("#showgone").onchange=renderItems;
+renderBar();renderItems();renderSessions();
+const h=location.hash.slice(1);if(h==="sessions"||h.startsWith("session-"))tab("sessions");if(h.startsWith("item-"))openCard(h.slice(5));
 </script>
-<script>
-const canvas = document.getElementById('stars');
-const ctx = canvas.getContext('2d');
-
-let stars = [];
-
-let starsLastW = 0;
-let starsResizeTimer = null;
-
-function resize() {
-  const W = window.innerWidth;
-  const H = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-  canvas.width = W;
-  canvas.height = H;
-  // Only rebuild stars if width changed (ignore URL bar height changes on mobile)
-  if (W !== starsLastW) {
-    starsLastW = W;
-    buildStars();
-  }
-}
-
-function resizeDebounced() {
-  clearTimeout(starsResizeTimer);
-  starsResizeTimer = setTimeout(resize, 150);
-}
-
-function buildStars() {
-  stars = [];
-  const W = canvas.width;
-  const H = canvas.height;
-
-  // Scale density to screen size — 2560 at desktop width (1440px), proportionally less on mobile
-  const area = W * H;
-  const baseArea = 1440 * 900;
-  const count = Math.round(2560 * Math.min(1, area / baseArea));
-  for (let i = 0; i < count; i++) {
-    stars.push({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 1.4 + 0.2,
-      base:  Math.random() * 0.4 + 0.15,
-      amp:   Math.random() * 0.35 + 0.08,
-      speed: Math.random() * 0.4 + 0.15,
-      phase: Math.random() * Math.PI * 2,
-      gold:  Math.random() < 0.18,
-      cross: Math.random() < 0.10,
-    });
-  }
-}
-
-function draw(t) {
-  const seconds = t / 1000;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  for (const s of stars) {
-    const opacity = s.base + s.amp * Math.sin(seconds * s.speed * Math.PI * 2 + s.phase);
-    const color = s.gold
-      ? `rgba(220, 190, 120, ${opacity})`
-      : `rgba(200, 212, 232, ${opacity})`;
-
-    if (s.cross) {
-      const arm = s.r * 3.5;
-      const thin = s.r * 0.5;
-      ctx.fillStyle = color;
-      // horizontal bar
-      ctx.fillRect(s.x - arm, s.y - thin, arm * 2, thin * 2);
-      // vertical bar
-      ctx.fillRect(s.x - thin, s.y - arm, thin * 2, arm * 2);
-    } else {
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = color;
-      ctx.fill();
-    }
-  }
-  requestAnimationFrame(draw);
-}
-
-// Rebuild when page height changes (e.g. fonts load)
-const ro = new ResizeObserver(resizeDebounced);
-ro.observe(document.body);
-
-window.addEventListener('resize', resizeDebounced);
-resize();
-requestAnimationFrame(draw);
-</script>
-
 </body>
 </html>

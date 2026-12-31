@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=750">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:750px;height:1170px;background:#0a0c13;overflow:hidden}body{position:relative}
+.c{position:absolute;inset:14px;border:3px solid #b99a4f;border-radius:28px;background:#10121c;padding:22px 22px}
+.c::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(185,154,79,.55);border-radius:21px;pointer-events:none}
+.art{width:100%;aspect-ratio:1/.97;border-radius:14px;overflow:hidden;border:1.5px solid rgba(185,154,79,.6)}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.hd{padding:0 6px;display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;gap:12px}
+h1{font-family:Cinzel,serif;font-weight:700;font-variant:small-caps;color:#ecdcae;font-size:40px;line-height:1.05}
+.who{font-family:Cinzel,serif;font-weight:600;letter-spacing:.16em;color:var(--c);font-size:15px;white-space:nowrap}
+.type{margin-left:6px;margin-right:6px;font-family:Alegreya,serif;font-style:italic;color:#a59c86;font-size:19px;margin-top:4px;padding-bottom:12px;border-bottom:1px solid rgba(185,154,79,.45)}
+.props{font-family:Alegreya,serif;color:#e8e1cf;font-size:21px;line-height:1.52;margin-top:12px;padding:0 6px}
+.props p{margin:0 0 9px}.props b{color:#ecdcae}.props p.stat{border-left:3px solid #8a7440;padding-left:16px;font-size:.92em;color:#e3d7b6}
+.unk{color:#8e8775;font-style:italic}
+.fl{position:absolute;left:46px;right:46px;bottom:38px;font-family:Alegreya,serif;font-style:italic;color:#d9c27f;font-size:21px;line-height:1.4}
+</style></head><body><div class="c" id="c"></div>
+<script src="data.js"></script><script>
+const D=window.CODEX,id=location.hash.slice(1),it=D.items.find(i=>i.id===id),p=D.pcs.find(x=>x.id===it.owner);
+const md=t=>t.replace(/\*\*\*(.+?)\*\*\*/g,"<b><em>$1</em></b>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<em>$1</em>");
+const prop=([k,v])=>k==="@"?`<p class="stat">${md(v)}</p>`:k===""?`<p>${md(v)}</p>`:`<p><b>${k}${/[,:.]$/.test(k)?"":"."}</b> ${md(v)}</p>`;
+const c=document.getElementById("c");c.style.setProperty("--c",p.color);
+c.innerHTML=`<div class="art"><img src="${it.art.replace('img/items/','img/full/').replace('.jpg','.png')}" onerror="this.src='${it.art}'"></div>
+<div class="hd"><h1>${it.name}</h1><span class="who">${p.id==="party"?"THE PARTY":p.id==="penn"?"PENN":p.name.toUpperCase()}</span></div>
+<div class="type">${it.type}</div>
+<div class="props">${it.props.length?it.props.map(prop).join(""):'<p class="unk">Its properties are not yet known.</p>'}</div>
+<div class="fl">${md(it.flavor)}</div>`;
+// shrink text until it fits above the flavor line
+document.fonts.ready.then(()=>{const pr=c.querySelector(".props"),fl=c.querySelector(".fl");let fs=21;pr.style.fontSize=fs+"px";
+while(pr.getBoundingClientRect().bottom>fl.getBoundingClientRect().top-14&&fs>13){fs-=.5;pr.style.fontSize=fs+"px"}});
+</script></body></html>
