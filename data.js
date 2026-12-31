@@ -141,9 +141,12 @@ window.CODEX = {
       ],
       flavor: "It answers the one who asked." },
     { id: "moon-earring", name: "The Silver Moon Earring", owner: "chairman", session: 0, status: "given",
-      type: "Wondrous item, unknown", art: "img/items/moon-earring.jpg",
+      type: "Wondrous item, uncommon (requires attunement)", art: "img/items/moon-earring.jpg",
       props: [
-        ["Whispers", "In Străbești it hummed with the Teyolía and whispered: *“Slay the Princess. Save the Dragon.”*"],
+        ["Feline Grace", "While attuned, you take no damage from falls of 20 feet or less, a fall never knocks you prone, and you have advantage on saving throws against being shoved off a ledge or knocked prone."],
+        ["Devotion", "While attuned, you have advantage on Intelligence (Religion) checks."],
+        ["More sleeping in the silver", "There is more power in it, waiting to be woken. It wants its match."],
+        ["Whispers", "In Străbești it hummed with the Teyolía and whispered: *“Slay the Princess. Save the Dragon.”* Without all the pieces, a wearer of the amulet is mind-controlled as Daxster was; the earring gives advantage against it."],
         ["The moon restricts", "The tritons say the moon keeps its wearer from being overtaken. It kept Fang alive."]
       ],
       flavor: "Worn since the monastery. Given to Fang in Session 5 to save his life." },
