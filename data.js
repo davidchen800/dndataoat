@@ -131,21 +131,6 @@ window.CODEX = {
         ["", "You can have up to two of the non-instantaneous effects active at a time, and can dismiss one as an action."]
       ],
       flavor: "The tritons' own way with the sea, for the one who commits to it." },
-    { id: "song-of-creation", name: "The Song of Creation", owner: "phetus", session: 2, status: "held",
-      type: "A song, taught by a leviathan", art: "img/items/song-of-creation.jpg",
-      props: [
-        ["The order", "Green → red → yellow → white → black."],
-        ["The charge", "*Seek the truth of the leviathans in the Corridor.*"]
-      ],
-      flavor: "Sung to you in the deep, the day a leviathan took you and let you go." },
-    { id: "cup-sample", name: "The Princess's Cup", owner: "phetus", session: 3, status: "held",
-      type: "Sample of Ichor (muscle memory)", art: "img/items/cup-sample.jpg",
-      props: [
-        ["Muscle memory", "What the imp took, unseen, from the Princess's glass at the audience: highly concentrated muscle memory."],
-        ["A clue", "Her crown is critical to containing it."]
-      ],
-      flavor: "Muscle memory, in one of great strength, drives them mad. This was in her glass." },
-
     // ── Chairman ──
     { id: "dracolich-hands", name: "The Dracolich Hands", owner: "chairman", session: 5, status: "held",
       type: "Boon", art: "img/items/dracolich-hands.jpg",
@@ -172,14 +157,6 @@ window.CODEX = {
     { id: "astral-lamp", name: "The Lamp of Ghosts", owner: "party", session: 5, status: "held",
       type: "Wondrous item, unknown", art: "img/items/astral-lamp.jpg",
       props: [], flavor: "A lamp from the silver room, filled with the Astral ghosts of the Fire room." },
-    { id: "communion", name: "The Communion", owner: "party", session: 5, status: "held",
-      type: "Boon of the Teyolía (Penn, Mahjong, Phetus, Chairman)", art: "img/items/communion.jpg",
-      props: [
-        ["Offered by the dracolich", "Communion with the Teyolía. Each chose for themselves: Penn, Mahjong, Phetus and Chairman took it. Daxster did not trust it."],
-        ["+1", "Each who took it gained +1 to an ability score of their choice."],
-        ["An echo from the past", "Each carries memories from someone who lived before, and with them a skill they were never trained in."]
-      ],
-      flavor: "Heart, mind and soul. Something more, or something less." },
     { id: "cauda-vial", name: "The Cauda Vial", owner: "party", session: 3, status: "used",
       type: "Vial of Ichor (mind memory)", art: "img/items/cauda-vial.jpg",
       props: [["Drunk", "All five drank it after the Council of Clausura and saw a memory through someone else's eyes: Anton, poisoned, by someone he called his closest ally."]],
