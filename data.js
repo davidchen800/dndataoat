@@ -32,7 +32,7 @@ window.CODEX = {
       type: "Pair of light, finesse blades (1d6 slashing)", art: "img/items/drinker.jpg",
       props: [
         ["Twin blades", "Two dark leviathan-bone blades, light and finesse, 1d6 slashing each."],
-        ["Something more", "They seem to *drink.* Whatever they really do has not revealed itself yet."]
+        ["Reaping Momentum", "When you reduce a creature to 0 hit points with one of the blades, once per turn you gain temporary hit points equal to your Rage damage bonus, and you can move up to 10 feet toward a creature you can see. This movement doesn't provoke opportunity attacks. The temporary hit points last 10 minutes."]
       ],
       flavor: "A gift from Siegfried on the Bridge, the day the Resurrectionists attacked." },
     { id: "wardens-helm", name: "The Warden's Helm", owner: "penn", session: 5, status: "held",
@@ -66,7 +66,7 @@ window.CODEX = {
       flavor: "Slid under the door the morning of the audience, sealed with the Whaler emblem." },
     { id: "ivory-dagger", name: "The Ivory Dagger", owner: "mahjong", session: 1, status: "held",
       type: "Weapon (dagger), magical", art: "img/items/ivory-dagger.jpg",
-      props: [], flavor: "Picked up in the Session 1 brawl. Where it came from, nobody has said." },
+      props: [["", "A magical dagger."]], flavor: "Taken in the Session 1 dockside brawl with the sailors." },
 
     // ── Daxster ──
     { id: "leviathans-song", name: "The Leviathan's Song", owner: "daxster", session: 5, status: "held",
